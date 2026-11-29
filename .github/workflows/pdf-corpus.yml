@@ -26,7 +26,7 @@ concurrency:
 jobs:
   corpus:
     name: Render equality, PHP backends and external RSS
-    runs-on: ubuntu-24.04
+    runs-on: ${{ vars.LINUX_RUNNER || 'ubuntu-24.04' }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
