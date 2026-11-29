@@ -32,7 +32,7 @@ jobs:
   upload:
     name: Verify checksums and attach all four builds
     needs: binaries
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.LINUX_RUNNER || 'ubuntu-latest' }}
     permissions:
       contents: write
     env:

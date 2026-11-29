@@ -16,7 +16,7 @@ jobs:
   release:
     name: Release PR and version tag
     if: github.ref == 'refs/heads/master'
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.LINUX_RUNNER || 'ubuntu-latest' }}
     permissions:
       contents: write
       issues: write
@@ -39,7 +39,7 @@ jobs:
     name: Start release PR tests
     needs: release
     if: needs.release.outputs.prs_created == 'true'
-    runs-on: ubuntu-24.04
+    runs-on: ${{ vars.LINUX_RUNNER || 'ubuntu-24.04' }}
     permissions:
       contents: read
       actions: write
